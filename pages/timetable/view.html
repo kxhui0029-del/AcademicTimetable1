@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Timetable - Timetable System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/timetable.css">
+</head>
+
+<body>
+    <button id="mobileMenuToggle" class="mobile-menu-toggle">☰</button>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="../../assets/images/ftmk-logo.png" alt="FTMK" class="sidebar-logo-img">
+                </div>
+                <div class="sidebar-user">
+                    <div id="userAvatar" class="user-avatar">U</div>
+                    <div class="user-info">
+                        <div id="userName" class="user-name">User</div>
+                        <div id="userRole" class="user-role">user</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="../admin/dashboard.html" class="nav-item"><span
+                            class="nav-icon">📊</span><span>Dashboard</span></a>
+                    <a href="view.html" class="nav-item active"><span class="nav-icon">📅</span><span>View
+                            Timetable</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer"><a href="#" id="logoutBtn" class="nav-item"><span
+                        class="nav-icon">🚪</span><span>Logout</span></a></div>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1 class="page-title">Timetable View</h1>
+                <p class="page-subtitle">View your weekly schedule</p>
+            </div>
+
+            <div class="content-body">
+                <!-- Timetable Info -->
+                <div id="timetableInfo"></div>
+
+                <!-- Action Bar -->
+                <div class="action-bar">
+                    <div class="flex gap-sm">
+                        <button id="printBtn" class="btn btn-secondary">🖨️ Print</button>
+                        <button id="exportBtn" class="btn btn-secondary">📥 Export CSV</button>
+                    </div>
+                </div>
+
+                <!-- Timetable Grid -->
+                <div id="timetableGrid"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/seed-data.js"></script>
+    <script src="../../js/data-store.js"></script>
+    <script src="../../js/utils.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/dashboard.js"></script>
+    <script src="../../js/timetable-generator.js"></script>
+</body>
+
+</html>

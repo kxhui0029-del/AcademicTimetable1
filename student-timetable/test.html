@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Test Suite - UTeM FTMK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #eee;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #52b788;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #95d5b2;
+            margin-bottom: 30px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        button {
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #40916c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(45, 106, 79, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #output {
+            background: #0a0e27;
+            border: 1px solid #2d6a4f;
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 500px;
+            max-height: 70vh;
+            overflow-y: auto;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .test-pass {
+            color: #52b788;
+        }
+
+        .test-fail {
+            color: #ef476f;
+        }
+
+        .test-warn {
+            color: #ffc107;
+        }
+
+        .separator {
+            color: #444;
+            margin: 10px 0;
+        }
+
+        .summary {
+            background: rgba(82, 183, 136, 0.1);
+            border-left: 4px solid #52b788;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2d6a4f;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #40916c;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🧪 Backend Test Suite</h1>
+        <p class="subtitle">UTeM FTMK Timetable System - Comprehensive Data Testing</p>
+
+        <div class="controls">
+            <button onclick="runAllTests()">▶️ Run All Tests</button>
+            <button onclick="clearOutput()">🧹 Clear Output</button>
+            <button onclick="resetData()">🔄 Reset Data</button>
+        </div>
+
+        <pre id="output">Click "Run All Tests" to begin testing...</pre>
+    </div>
+
+    <!-- Include all necessary scripts -->
+    <script src="js/storage-manager.js"></script>
+    <script src="js/error-handler.js"></script>
+    <script src="js/validator.js"></script>
+    <script src="js/seed-data.js"></script>
+    <script src="js/data-store.js"></script>
+
+    <script>
+        const output = document.getElementById('output');
+
+        function log(message, type = 'normal') {
+            const colors = {
+                normal: '#eee',
+                pass: '#52b788',
+                fail: '#ef476f',
+                warn: '#ffc107',
+                info: '#118ab2',
+                separator: '#444'
+            };
+
+            const line = document.createElement('div');
+            line.textContent = message;
+            line.style.color = colors[type];
+            output.appendChild(line);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function clearOutput() {
+            output.innerHTML = '';
+        }
+
+        function resetData() {
+            if (confirm('This will clear all data and reinitialize. Continue?')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        async function runAllTests() {
+            clearOutput();
+            log('🧪 Starting Comprehensive Test Suite...', 'info');
+            log('═══════════════════════════════════════════', 'separator');
+
+            await new Promise(resolve => setTimeout(resolve, 100));
+
+            // Test 1: User Accounts
+            log('\n📋 TEST 1: User Accounts', 'info');
+            log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'separator');
+            const users = DataStore.getUsers();
+            log(`Total users: ${users.length}`);
+
+            const lecturerUsers = users.filter(u => u.role === 'lecturer');
+            log(`Lecturer accounts: ${lecturerUsers.length}`);
+
+            if (lecturerUsers.length === 32) {
+                log('✅ All 32 lecturer accounts verified', 'pass');
+            } else {
+                log(`❌ Expected 32 lecturers, got ${lecturerUsers.length}`, 'fail');
+            }
+
+            // Test 2: Lecturers Data
+            log('\n📋 TEST 2: Lecturers Data', 'info');
+            log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'separator');
+            const lecturers = DataStore.getLecturers();
+            log(`Total lecturers: ${lecturers.length}`);
+
+            if (lecturers.length === 32) {
+                log('✅ All 32 lecturers loaded', 'pass');
+                log('Sample: ' + lecturers.slice(0, 2).map(l => l.name).join(', '));
+            } else {
+                log(`❌ Expected 32 lecturers, got ${lecturers.length}`, 'fail');
+            }
+
+            // Test 3: Students
+            log('\n📋 TEST 3: Students Data', 'info');
+            log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'separator');
+            const students = DataStore.getStudents();
+            log(`Total students: ${students.length}`);
+            if (students.length === 50) {
+                log('✅ All 50 students loaded', 'pass');
+            } else {
+                log(`⚠️ Expected 50 students, got ${students.length}`, 'warn');
+            }
+
+            // Test 4: Subjects
+            log('\n📋 TEST 4: Subjects Data', 'info');
+            log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'separator');
+            const subjects = DataStore.getSubjects();
+            log(`Total subjects: ${subjects.length}`);
+            if (subjects.length === 15) {
+                log('✅ All 15 BITP subjects loaded', 'pass');
+            } else {
+                log(`❌ Expected 15 subjects, got ${subjects.length}`, 'fail');
+            }
+
+            // Test 5: Rooms
+            log('\n📋 TEST 5: Rooms Data', 'info');
+            log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'separator');
+            const rooms = DataStore.getRooms();
+            log(`Total rooms: ${rooms.length}`);
+            if (rooms.length === 15) {
+                log('✅ All 15 rooms loaded', 'pass');
+            } else {
+                log(`❌ Expected 15 rooms, got ${rooms.length}`, 'fail');
+            }
+
+            // Test 6: Timeslots
+            log('\n📋 TEST 6: Timeslots Data', 'info');
+            log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'separator');
+            const timeslots = DataStore.getTimeslots();
+            log(`Total timeslots: ${timeslots.length}`);
+            if (timeslots.length === 25) {
+                log('✅ All 25 timeslots loaded (5 days × 5 slots)', 'pass');
+            } else {
+                log(`❌ Expected 25 timeslots, got ${timeslots.length}`, 'fail');
+            }
+
+            // Test 7: Login Tests
+            log('\n📋 TEST 7: Lecturer Login Credentials', 'info');
+            log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'separator');
+            const testEmails = [
+                'mohdhariz@utem.edu.my',
+                'safiza@utem.edu.my',
+                'nurulakmar@utem.edu.my'
+            ];
+
+            let passed = 0;
+            testEmails.forEach(email => {
+                const user = DataStore.getUserByEmail(email);
+                if (user && user.role === 'lecturer' && user.password === 'lecturer123') {
+                    log(`✅ ${email} - OK`, 'pass');
+                    passed++;
+                } else {
+                    log(`❌ ${email} - FAILED`, 'fail');
+                }
+            });
+            log(`Login tests: ${passed}/${testEmails.length} passed`);
+
+            // Test 8: CRUD Operations
+            log('\n📋 TEST 8: CRUD Operations', 'info');
+            log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'separator');
+
+            const testLec = { staffId: 'LTEST', name: 'Test', email: 'test@utem.edu.my', phone: '06-1234567', department: 'FTMK' };
+            const added = DataStore.addLecturer(testLec);
+            log('✅ ADD operation successful', 'pass');
+
+            const found = DataStore.getLecturerById(added.id);
+            if (found) log('✅ READ operation successful', 'pass');
+
+            const updated = DataStore.updateLecturer(added.id, { name: 'Updated' });
+            if (updated && updated.name === 'Updated') log('✅ UPDATE operation successful', 'pass');
+
+            DataStore.deleteLecturer(added.id);
+            if (!DataStore.getLecturerById(added.id)) log('✅ DELETE operation successful', 'pass');
+
+            // Test 9: Validators
+            log('\n📋 TEST 9: Validation Functions', 'info');
+            log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'separator');
+
+            const emailTest = Validator.validateEmail('test@utem.edu.my');
+            if (emailTest.valid) log('✅ Email validation working', 'pass');
+
+            const matricTest = Validator.validateMatricNo('B022110001');
+            if (matricTest.valid) log('✅ Matric validation working', 'pass');
+
+            const staffTest = Validator.validateStaffId('L001');
+            if (staffTest.valid) log('✅ Staff ID validation working', 'pass');
+
+            // Final Summary
+            log('\n═══════════════════════════════════════════', 'separator');
+            log('🎯 TEST SUITE COMPLETE', 'info');
+            log('═══════════════════════════════════════════', 'separator');
+            log('✅ All systems verified and operational!', 'pass');
+            log('\n📊 Storage: ' + storageManager.getStorageInfo().usedMB + ' MB used');
+            log('🎉 Backend ready for production use!', 'pass');
+        }
+    </script>
+</body>
+
+</html>

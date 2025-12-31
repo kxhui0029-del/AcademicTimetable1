@@ -1,0 +1,242 @@
+/* Timetable Styles */
+.timetable-grid-wrapper {
+    overflow-x: auto;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-top: var(--spacing-lg);
+}
+
+.timetable-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 800px;
+}
+
+.timetable-table thead {
+    background: var(--gradient-primary);
+    color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.timetable-table th {
+    padding: 1rem;
+    text-align: center;
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.time-column {
+    background: var(--primary-green-dark);
+    min-width: 120px;
+}
+
+.day-column {
+    min-width: 180px;
+}
+
+.timetable-table td {
+    padding: 0;
+    border: 1px solid var(--light-gray);
+    min-height: 100px;
+    vertical-align: top;
+}
+
+.time-cell {
+    padding: 1rem;
+    background: var(--off-white);
+    font-weight: 600;
+    color: var(--primary-green-dark);
+    text-align: center;
+    font-size: var(--font-size-sm);
+}
+
+.class-cell {
+    padding: var(--spacing-sm);
+    transition: all var(--transition-base);
+    cursor: pointer;
+}
+
+.class-cell:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-lg);
+    z-index: 5;
+}
+
+.class-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.class-code {
+    font-weight: 700;
+    font-size: var(--font-size-base);
+    color: var(--primary-green-dark);
+}
+
+.class-name {
+    font-size: var(--font-size-sm);
+    color: var(--dark-gray);
+    font-weight: 500;
+}
+
+.class-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: var(--font-size-xs);
+    color: var(--medium-gray);
+    margin-top: var(--spacing-xs);
+}
+
+.class-details span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.empty-cell {
+    background: var(--off-white);
+    min-height: 100px;
+}
+
+/* Generation Page */
+.generation-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.generation-card {
+    background: var(--white);
+    borderRadius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+}
+
+.generation-icon {
+    font-size: 5rem;
+    margin-bottom: var(--spacing-lg);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.generation-form {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.generate-btn {
+    width: 100%;
+    padding: 1.25rem;
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--light-gray);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-top: var(--spacing-md);
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    transition: width var(--transition-slow);
+}
+
+.result-summary {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background: var(--off-white);
+    border-radius: var(--radius-md);
+    text-align: left;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.result-item:last-child {
+    border-bottom: none;
+}
+
+.result-label {
+    color: var(--medium-gray);
+    font-weight: 500;
+}
+
+.result-value {
+    color: var(--primary-green-dark);
+    font-weight: 700;
+}
+
+.conflict-warning {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: #fff3cd;
+    border-left: 4px solid var(--warning);
+    border-radius: var(--radius-sm);
+}
+
+/* Print Styles */
+@media print {
+
+    .sidebar,
+    .action-bar,
+    .mobile-menu-toggle,
+    .btn {
+        display: none !important;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 0;
+    }
+
+    .timetable-table {
+        page-break-inside: avoid;
+    }
+
+    .class-cell {
+        background: white !important;
+        border: 2px solid #333 !important;
+    }
+
+    body {
+        background: white;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .timetable-grid-wrapper {
+        margin: 0 -1rem;
+        border-radius: 0;
+    }
+
+    .class-code {
+        font-size: var(--font-size-sm);
+    }
+
+    .class-name {
+        font-size: var(--font-size-xs);
+    }
+
+    .class-details {
+        font-size: 0.65rem;
+    }
+}

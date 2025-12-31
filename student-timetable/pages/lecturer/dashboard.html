@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecturer Dashboard - Timetable System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+    <link rel="stylesheet" href="../../css/toast.css">
+    <link rel="stylesheet" href="../../css/timetable.css">
+</head>
+
+<body>
+    <button id="mobileMenuToggle" class="mobile-menu-toggle">☰</button>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="../../assets/images/ftmk-logo.png" alt="FTMK" class="sidebar-logo-img">
+                </div>
+                <div class="sidebar-user">
+                    <div id="userAvatar" class="user-avatar">L</div>
+                    <div class="user-info">
+                        <div id="userName" class="user-name">Lecturer</div>
+                        <div id="userRole" class="user-role">lecturer</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="dashboard.html" class="nav-item active"><span
+                            class="nav-icon">📊</span><span>Dashboard</span></a>
+                    <a href="../timetable/view.html" class="nav-item"><span class="nav-icon">📅</span><span>My
+                            Timetable</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer"><a href="#" id="logoutBtn" class="nav-item"><span
+                        class="nav-icon">🚪</span><span>Logout</span></a></div>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1 class="page-title">Lecturer Dashboard</h1>
+                <p class="page-subtitle">Welcome back!</p>
+            </div>
+
+            <div class="content-body">
+                <!-- Stats -->
+                <div class="grid grid-3">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalSubjects">0</div>
+                        <div class="stat-label">Assigned Subjects</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalClasses">0</div>
+                        <div class="stat-label">Weekly Classes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalHours">0</div>
+                        <div class="stat-label">Teaching Hours</div>
+                    </div>
+                </div>
+
+                <!-- My Subjects -->
+                <div class="card mt-lg">
+                    <div class="card-header">My Subjects</div>
+                    <div class="card-body">
+                        <div id="subjectsList"></div>
+                    </div>
+                </div>
+
+                <!-- My Schedule -->
+                <div class="card mt-lg">
+                    <div class="card-header">My Schedule</div>
+                    <div class="card-body">
+                        <div id="lecturerSchedule"></div>
+                        <div class="mt-md text-center">
+                            <a href="../timetable/view.html" class="btn btn-primary">📅 View Full Timetable</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/storage-manager.js"></script>
+    <script src="../../js/error-handler.js"></script>
+    <script src="../../js/validator.js"></script>
+    <script src="../../js/seed-data.js"></script>
+    <script src="../../js/data-store.js"></script>
+    <script src="../../js/page-transitions.js"></script>
+    <script src="../../js/utils.js"></script>
+    <script src="../../js/dashboard.js"></script>
+    <script src="../../js/timetable-generator.js"></script>
+    <script>
+        const LecturerDashboard = {
+            init() {
+                try {
+                    const user = Utils.requireRole(['lecturer']);
+                    if (!user) return;
+
+                    this.loadLecturerData(user);
+                } catch (error) {
+                    console.error('Error initializing lecturer dashboard:', error);
+                    if (window.errorHandler) {
+                        errorHandler.error('Failed to load dashboard. Please refresh the page.');
+                    }
+                }
+            },
+
+            loadLecturerData(user) {
+                try {
+                    // Find lecturer by email
+                    const lecturer = DataStore.getLecturers().find(l => l.email === user.email);
+                    if (!lecturer) {
+                        document.getElementById('subjectsList').innerHTML = '<p>Lecturer profile not found. Please contact admin.</p>';
+                        return;
+                    }
+
+                    // Get assigned subjects
+                    const subjects = DataStore.getSubjects().filter(s => s.lecturerId === lecturer.id);
+
+                    // Get timetable
+                    const timetable = DataStore.getActiveTimetable();
+                    const myClasses = (timetable && timetable.schedule) ?
+                        timetable.schedule.filter(s => s.lecturerId === lecturer.id) : [];
+
+                    // Update stats
+                    document.getElementById('totalSubjects').textContent = subjects.length;
+                    document.getElementById('totalClasses').textContent = myClasses.length;
+                    document.getElementById('totalHours').textContent = myClasses.length * 2; // Assume 2 hours per class
+
+                    // Display subjects
+                    if (subjects.length > 0) {
+                        document.getElementById('subjectsList').innerHTML = `
+                            <div class="grid grid-3">
+                                ${subjects.map(s => `
+                                    <div class="card" style="background: ${Utils.stringToColor(s.code)}20;">
+                                        <strong>${s.code}</strong><br>
+                                        <small>${s.name}</small>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                    } else {
+                        document.getElementById('subjectsList').innerHTML = '<p style="color: var(--medium-gray);">No subjects assigned yet.</p>';
+                    }
+
+                    // Display schedule
+                    if (myClasses.length > 0) {
+                        const grouped = {};
+                        myClasses.forEach(c => {
+                            if (!grouped[c.day]) grouped[c.day] = [];
+                            grouped[c.day].push(c);
+                        });
+
+                        document.getElementById('lecturerSchedule').innerHTML = Object.keys(grouped).sort().map(day => `
+                            <div class="mb-md">
+                                <h4>${day}</h4>
+                                ${grouped[day].sort((a, b) => a.startTime.localeCompare(b.startTime)).map(c => `
+                                    <div class="flex-between p-sm" style="background: var(--off-white); border-radius: var(--radius-sm); margin-bottom: 0.5rem;">
+                                        <div>
+                                            <strong>${c.subjectCode}</strong> - ${c.subjectName}<br>
+                                            <small>📍 ${c.roomName} • ${Utils.formatTimeRange(c.startTime, c.endTime)}</small>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `).join('');
+                    } else {
+                        document.getElementById('lecturerSchedule').innerHTML = '<p style="color: var(--medium-gray);">No classes scheduled yet.</p>';
+                    }
+                } catch (error) {
+                    console.error('Error loading lecturer data:', error);
+                    if (window.errorHandler) {
+                        errorHandler.error('Failed to load lecturer data.');
+                    }
+                }
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => LecturerDashboard.init());
+    </script>
+</body>
+
+</html>

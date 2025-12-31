@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Student Timetable System</title>
+    <meta name="description" content="Login to UTeM FTMK Student Timetable Management System">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/toast.css">
+</head>
+
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="auth-logos">
+                        <img src="assets/images/utem-logo.jpg" alt="UTeM Logo" class="logo-img">
+                        <img src="assets/images/ftmk-logo.png" alt="FTMK Logo" class="logo-img">
+                    </div>
+                    <h1 class="auth-title">Timetable System</h1>
+                    <p class="auth-subtitle">Universiti Teknikal Malaysia Melaka</p>
+                </div>
+
+                <!-- Login Section -->
+                <div id="loginSection" class="form-section">
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="loginEmail" class="form-label">Email Address</label>
+                            <input type="email" id="loginEmail" name="email" class="form-control"
+                                placeholder="your.email@utem.edu.my" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" id="loginPassword" name="password" class="form-control"
+                                placeholder="Enter your password" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-full">
+                            Sign In
+                        </button>
+                    </form>
+
+                    <div class="demo-credentials">
+                        <h4>🔑 Demo Credentials</h4>
+                        <p><strong>Admin:</strong> admin@utem.edu.my / admin123</p>
+                        <p><strong>Lecturer:</strong> lecturer@utem.edu.my / lecturer123</p>
+                        <p><strong>Student:</strong> student@utem.edu.my / student123</p>
+                    </div>
+
+                    <div class="form-footer">
+                        <p>Don't have an account? <span id="showRegister" class="link-button">Register here</span></p>
+                    </div>
+                </div>
+
+                <!-- Register Section -->
+                <div id="registerSection" class="form-section hidden">
+                    <form id="registerForm" class="auth-form">
+                        <div class="form-group">
+                            <label class="form-label">Select Role</label>
+                            <div class="role-select">
+                                <div class="role-option">
+                                    <input type="radio" id="roleStudent" name="role" value="student" checked>
+                                    <label for="roleStudent" class="role-label">
+                                        <span class="role-icon">👨‍🎓</span>
+                                        <span class="role-name">Student</span>
+                                    </label>
+                                </div>
+                                <div class="role-option">
+                                    <input type="radio" id="roleLecturer" name="role" value="lecturer">
+                                    <label for="roleLecturer" class="role-label">
+                                        <span class="role-icon">👨‍🏫</span>
+                                        <span class="role-name">Lecturer</span>
+                                    </label>
+                                </div>
+                                <div class="role-option">
+                                    <input type="radio" id="roleAdmin" name="role" value="admin">
+                                    <label for="roleAdmin" class="role-label">
+                                        <span class="role-icon">👤</span>
+                                        <span class="role-name">Admin</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerName" class="form-label">Full Name</label>
+                            <input type="text" id="registerName" name="name" class="form-control"
+                                placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerEmail" class="form-label">Email Address</label>
+                            <input type="email" id="registerEmail" name="email" class="form-control"
+                                placeholder="your.email@utem.edu.my" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerPassword" class="form-label">Password</label>
+                            <input type="password" id="registerPassword" name="password" class="form-control"
+                                placeholder="Create a password (min 6 characters)" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" class="form-control"
+                                placeholder="Confirm your password" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-full">
+                            Create Account
+                        </button>
+                    </form>
+
+                    <div class="form-footer">
+                        <p>Already have an account? <span id="showLogin" class="link-button">Login here</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage-manager.js"></script>
+    <script src="js/error-handler.js"></script>
+    <script src="js/validator.js"></script>
+    <script src="js/seed-data.js"></script>
+    <script src="js/data-store.js"></script>
+    <script src="js/page-transitions.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,652 @@
+/**
+ * Advanced Animations & Transitions
+ * Premium effects untuk Student Timetable System
+ */
+
+/* ============================================
+   PAGE TRANSITIONS
+   ============================================ */
+
+/* Fade in page on load */
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    animation: fadeInPage 0.6s ease-out;
+}
+
+/* Page exit animation (applied via JS) */
+@keyframes fadeOutPage {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+.page-exit {
+    animation: fadeOutPage 0.4s ease-in forwards;
+}
+
+/* ============================================
+   CARD ANIMATIONS
+   ============================================ */
+
+/* Card entrance animation */
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card,
+.stat-card,
+.dashboard-card {
+    animation: slideUpFade 0.6s ease-out;
+    animation-fill-mode: backwards;
+}
+
+/* Stagger animation for multiple cards */
+.card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.stat-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.stat-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.stat-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.stat-card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+/* Hover effect - lift and glow */
+.card,
+.stat-card,
+.dashboard-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.card:hover,
+.stat-card:hover,
+.dashboard-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(45, 106, 79, 0.3);
+}
+
+/* Pulse effect on stat numbers */
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        text-shadow: 0 0 5px rgba(45, 106, 79, 0.5);
+    }
+
+    50% {
+        text-shadow: 0 0 20px rgba(45, 106, 79, 0.8);
+    }
+}
+
+.stat-number {
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* ============================================
+   BUTTON ANIMATIONS
+   ============================================ */
+
+/* Ripple effect */
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.btn,
+.btn-primary,
+.btn-secondary {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Shake animation for delete buttons */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.btn-delete:hover {
+    animation: shake 0.5s ease;
+}
+
+/* ============================================
+   MODAL ANIMATIONS
+   ============================================ */
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes modalBackdropFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.modal {
+    animation: modalBackdropFade 0.3s ease;
+}
+
+.modal-content {
+    animation: modalSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   TABLE ANIMATIONS
+   ============================================ */
+
+/* Row entrance animation */
+@keyframes slideInRow {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+tbody tr {
+    animation: slideInRow 0.5s ease-out;
+    animation-fill-mode: backwards;
+}
+
+/* Stagger rows */
+tbody tr:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+tbody tr:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+tbody tr:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+tbody tr:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+tbody tr:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+/* Row hover effect */
+tbody tr {
+    transition: all 0.3s ease;
+}
+
+tbody tr:hover {
+    background: linear-gradient(90deg,
+            rgba(45, 106, 79, 0.05) 0%,
+            rgba(45, 106, 79, 0.1) 50%,
+            rgba(45, 106, 79, 0.05) 100%);
+    transform: scale(1.01);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   LOADING ANIMATIONS
+   ============================================ */
+
+/* Spinner animation */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-spinner {
+    border: 4px solid rgba(45, 106, 79, 0.1);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+/* Progress bar animation */
+@keyframes progressBar {
+    0% {
+        width: 0%;
+    }
+
+    100% {
+        width: 100%;
+    }
+}
+
+.progress-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+    animation: progressBar 2s ease-in-out;
+}
+
+/* ============================================
+   SIDEBAR ANIMATIONS
+   ============================================ */
+
+/* Menu item hover */
+.sidebar nav a {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.sidebar nav a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: var(--primary-color);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.sidebar nav a:hover::before {
+    transform: scaleY(1);
+}
+
+.sidebar nav a:hover {
+    padding-left: 24px;
+    background: rgba(45, 106, 79, 0.1);
+}
+
+/* ============================================
+   LOGIN PAGE ANIMATIONS
+   ============================================ */
+
+/* Floating animation for logo */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.logo-container img {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Auth card entrance */
+@keyframes authCardSlide {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.auth-card {
+    animation: authCardSlide 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   INPUT ANIMATIONS
+   ============================================ */
+
+/* Focus glow effect */
+input:focus,
+textarea:focus,
+select:focus {
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1),
+        0 0 20px rgba(45, 106, 79, 0.2);
+    transition: box-shadow 0.3s ease;
+}
+
+/* Label float animation */
+@keyframes labelFloat {
+    from {
+        transform: translateY(0);
+        font-size: 1rem;
+    }
+
+    to {
+        transform: translateY(-20px);
+        font-size: 0.85rem;
+    }
+}
+
+/* ============================================
+   NOTIFICATION ANIMATIONS
+   ============================================ */
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}
+
+.notification {
+    animation: slideInRight 0.5s ease-out;
+}
+
+.notification.hiding {
+    animation: slideOutRight 0.5s ease-in;
+}
+
+/* ============================================
+   TIMETABLE GRID ANIMATIONS
+   ============================================ */
+
+/* Grid cell animation */
+@keyframes cellPop {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.timetable-slot {
+    animation: cellPop 0.4s ease-out;
+    animation-fill-mode: backwards;
+}
+
+/* Stagger grid cells */
+.timetable-slot:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.timetable-slot:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.timetable-slot:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.timetable-slot:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+.timetable-slot:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+/* Hover effect on timetable slots */
+.timetable-slot {
+    transition: all 0.3s ease;
+}
+
+.timetable-slot:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+}
+
+/* ============================================
+   ICON ANIMATIONS
+   ============================================ */
+
+/* Icon spin on hover */
+.nav-icon,
+.action-icon {
+    transition: transform 0.3s ease;
+}
+
+.nav-icon:hover,
+.action-icon:hover {
+    transform: rotate(360deg) scale(1.2);
+}
+
+/* ============================================
+   GRADIENT ANIMATIONS
+   ============================================ */
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.gradient-bg {
+    background: linear-gradient(270deg, #2d6a4f, #40916c, #52b788);
+    background-size: 200% 200%;
+    animation: gradientShift 15s ease infinite;
+}
+
+/* ============================================
+   COUNT UP ANIMATION (for stats)
+   ============================================ */
+
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-number {
+    animation: countUp 1s ease-out;
+}
+
+/* ============================================
+   SKELETON LOADING
+   ============================================ */
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* ============================================
+   SUCCESS ANIMATION
+   ============================================ */
+
+@keyframes successPop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.success-icon {
+    animation: successPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ============================================
+   SMOOTH SCROLL
+   ============================================ */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar animation */
+::-webkit-scrollbar-thumb {
+    transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* ============================================
+   ACCESSIBILITY - Reduce motion for users who prefer it
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

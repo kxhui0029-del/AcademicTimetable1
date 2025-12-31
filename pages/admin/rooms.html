@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Rooms - Timetable System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+
+<body>
+    <button id="mobileMenuToggle" class="mobile-menu-toggle">☰</button>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="../../assets/images/ftmk-logo.png" alt="FTMK" class="sidebar-logo-img">
+                </div>
+                <div class="sidebar-user">
+                    <div id="userAvatar" class="user-avatar">A</div>
+                    <div class="user-info">
+                        <div id="userName" class="user-name">Admin User</div>
+                        <div id="userRole" class="user-role">admin</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span><span>Dashboard</span></a>
+                    <a href="../timetable/view.html" class="nav-item"><span class="nav-icon">📅</span><span>View
+                            Timetable</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <a href="courses.html" class="nav-item"><span class="nav-icon">📖</span><span>Courses</span></a>
+                    <a href="subjects.html" class="nav-item"><span class="nav-icon">📚</span><span>Subjects</span></a>
+                    <a href="timeslots.html" class="nav-item"><span class="nav-icon">⏰</span><span>Timeslots</span></a>
+                    <a href="rooms.html" class="nav-item active"><span class="nav-icon">🏫</span><span>Rooms</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Timetable</div>
+                    <a href="generate-timetable.html" class="nav-item"><span class="nav-icon">✨</span><span>Generate
+                            Timetable</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer"><a href="#" id="logoutBtn" class="nav-item"><span
+                        class="nav-icon">🚪</span><span>Logout</span></a></div>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1 class="page-title">Manage Rooms</h1>
+                <p class="page-subtitle">Add, edit, and manage room information</p>
+            </div>
+
+            <div class="content-body">
+                <div class="action-bar">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="searchInput" class="form-control" placeholder="Search rooms...">
+                    </div>
+                    <div class="action-buttons">
+                        <button id="addRoomBtn" class="btn btn-primary">➕ Add Room</button>
+                    </div>
+                </div>
+
+                <div class="data-table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Room Name</th>
+                                <th>Type</th>
+                                <th style="text-align: center;">Capacity</th>
+                                <th>Building</th>
+                                <th>Facilities</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roomsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="roomModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle" class="modal-title">Add New Room</h2>
+                <button class="modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="roomForm">
+                    <input type="hidden" name="roomId">
+                    <div class="form-group">
+                        <label class="form-label">Room Name *</label>
+                        <input type="text" name="name" class="form-control" placeholder="e.g., BK 1, DK 4 BPA" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Room Type *</label>
+                        <select name="type" class="form-control" required>
+                            <option value="Classroom">Classroom</option>
+                            <option value="Lecture Hall">Lecture Hall</option>
+                            <option value="Computer Lab">Computer Lab</option>
+                            <option value="Multimedia Lab">Multimedia Lab</option>
+                            <option value="Network Lab">Network Lab</option>
+                            <option value="Server Lab">Server Lab</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Capacity *</label>
+                        <input type="number" name="capacity" class="form-control" value="40" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Building</label>
+                        <input type="text" name="building" class="form-control" placeholder="e.g., FTMK, BPA">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Facilities</label>
+                        <input type="text" name="facilities" class="form-control"
+                            placeholder="e.g., Projector, Whiteboard">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                            onclick="Dashboard.closeModal('roomModal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/seed-data.js"></script>
+    <script src="../../js/data-store.js"></script>
+    <script src="../../js/utils.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/dashboard.js"></script>
+    <script src="../../js/api-client.js"></script>
+    <script src="../../js/admin.js"></script>
+    <script src="../../js/admin-api.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Subjects - Timetable System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+
+<body>
+    <button id="mobileMenuToggle" class="mobile-menu-toggle">☰</button>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="../../assets/images/ftmk-logo.png" alt="FTMK" class="sidebar-logo-img">
+                </div>
+                <div class="sidebar-user">
+                    <div id="userAvatar" class="user-avatar">A</div>
+                    <div class="user-info">
+                        <div id="userName" class="user-name">Admin User</div>
+                        <div id="userRole" class="user-role">admin</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span><span>Dashboard</span></a>
+                    <a href="../timetable/view.html" class="nav-item"><span class="nav-icon">📅</span><span>View
+                            Timetable</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <a href="courses.html" class="nav-item"><span class="nav-icon">📖</span><span>Courses</span></a>
+                    <a href="subjects.html" class="nav-item"><span class="nav-icon">📚</span><span>Subjects</span></a>
+                    <a href="timeslots.html" class="nav-item"><span class="nav-icon">⏰</span><span>Timeslots</span></a>
+                    <a href="rooms.html" class="nav-item"><span class="nav-icon">🏫</span><span>Rooms</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Timetable</div>
+                    <a href="generate-timetable.html" class="nav-item"><span class="nav-icon">✨</span><span>Generate
+                            Timetable</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer"><a href="#" id="logoutBtn" class="nav-item"><span
+                        class="nav-icon">🚪</span><span>Logout</span></a></div>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                    <a href="classes.html?courseId=" id="backBtn" class="btn btn-secondary"
+                        style="padding: 0.5rem 1rem;">← Back to Classes</a>
+                    <div>
+                        <h1 class="page-title">Subjects - <span id="className">Loading...</span></h1>
+                        <p class="page-subtitle">Manage subject enrollments and student counts per subject</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-body">
+                <div class="action-bar">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="searchInput" class="form-control" placeholder="Search subjects...">
+                    </div>
+                    <div class="action-buttons">
+                        <button id="addSubjectEnrollBtn" class="btn btn-primary">➕ Add Subject</button>
+                    </div>
+                </div>
+
+                <!-- Summary Card -->
+                <div class="card mb-lg"
+                    style="background: linear-gradient(135deg, #1d3557 0%, #457b9d 100%); color: white;">
+                    <div class="card-body" style="display: flex; justify-content: space-around; text-align: center;">
+                        <div>
+                            <div style="font-size: 2rem; font-weight: 700;" id="totalSubjects">0</div>
+                            <div style="opacity: 0.9;">Total Subjects</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; font-weight: 700;" id="classTotal">0</div>
+                            <div style="opacity: 0.9;">Class Total Students</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Subject Code</th>
+                                <th>Subject Name</th>
+                                <th>Lecturer</th>
+                                <th style="text-align: center;">Student Count</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="classSubjectsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="classSubjectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle" class="modal-title">Add Subject to Class</h2>
+                <button class="modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="classSubjectForm">
+                    <input type="hidden" name="classSubjectId">
+                    <input type="hidden" name="classId">
+                    <div class="form-group">
+                        <label class="form-label">Subject *</label>
+                        <select name="subjectCode" id="subjectSelect" class="form-control" required>
+                            <option value="">-- Select Subject --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Lecturer *</label>
+                        <select name="lecturerId" id="lecturerSelect" class="form-control" required>
+                            <option value="">-- Select Lecturer --</option>
+                        </select>
+                        <small style="color: var(--medium-gray);">Lecturer who teaches this subject for this
+                            class</small>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Student Count (Bilangan Pelajar) *</label>
+                        <input type="number" name="studentCount" class="form-control" placeholder="e.g., 30" min="0"
+                            required>
+                        <small style="color: var(--medium-gray);">Students taking this subject in this class</small>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                            onclick="Dashboard.closeModal('classSubjectModal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/seed-data.js"></script>
+    <script src="../../js/data-store.js"></script>
+    <script src="../../js/utils.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/dashboard.js"></script>
+    <script src="../../js/api-client.js"></script>
+    <script src="../../js/admin.js"></script>
+    <script src="../../js/admin-api.js"></script>
+</body>
+
+</html>

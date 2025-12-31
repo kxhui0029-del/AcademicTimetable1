@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Timetable - Timetable System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/timetable.css">
+</head>
+
+<body>
+    <button id="mobileMenuToggle" class="mobile-menu-toggle">☰</button>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="../../assets/images/ftmk-logo.png" alt="FTMK" class="sidebar-logo-img">
+                </div>
+                <div class="sidebar-user">
+                    <div id="userAvatar" class="user-avatar">A</div>
+                    <div class="user-info">
+                        <div id="userName" class="user-name">Admin</div>
+                        <div id="userRole" class="user-role">admin</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span><span>Dashboard</span></a>
+                    <a href="../timetable/view.html" class="nav-item"><span class="nav-icon">📅</span><span>View
+                            Timetable</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <a href="courses.html" class="nav-item"><span class="nav-icon">📖</span><span>Courses</span></a>
+                    <a href="subjects.html" class="nav-item"><span class="nav-icon">📚</span><span>Subjects</span></a>
+                    <a href="timeslots.html" class="nav-item"><span class="nav-icon">⏰</span><span>Timeslots</span></a>
+                    <a href="rooms.html" class="nav-item"><span class="nav-icon">🏫</span><span>Rooms</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Timetable</div>
+                    <a href="generate-timetable.html" class="nav-item active"><span
+                            class="nav-icon">✨</span><span>Generate Timetable</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer"><a href="#" id="logoutBtn" class="nav-item"><span
+                        class="nav-icon">🚪</span><span>Logout</span></a></div>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1 class="page-title">Generate Timetable</h1>
+                <p class="page-subtitle">Automatically create conflict-free timetables</p>
+            </div>
+
+            <div class="content-body">
+                <div class="generation-container">
+                    <div class="generation-card">
+                        <div class="generation-icon">✨</div>
+                        <h2>Automated Timetable Generation</h2>
+                        <p style="color: var(--medium-gray); margin: var(--spacing-md) 0;">
+                            Our intelligent algorithm will create an optimized timetable based on your subjects,
+                            lecturers, rooms, and timeslots.
+                        </p>
+
+                        <div class="generation-form">
+                            <form id="generateForm">
+                                <div class="form-group">
+                                    <label class="form-label">Semester</label>
+                                    <input type="text" name="semester" class="form-control" value="Semester 1 2024/2025"
+                                        required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Academic Year</label>
+                                    <input type="text" name="year" class="form-control" value="2024" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Program</label>
+                                    <select name="program" class="form-control">
+                                        <option>All Programs</option>
+                                        <option>BSc Computer Science</option>
+                                        <option>BSc Software Engineering</option>
+                                        <option>BSc Information Technology</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary generate-btn">
+                                    🚀 Generate Timetable
+                                </button>
+
+                                <div id="progressContainer" class="hidden">
+                                    <div class="progress-bar">
+                                        <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+                                    </div>
+                                    <p class="text-center mt-sm" id="progressText">Initializing...</p>
+                                </div>
+                            </form>
+
+                            <div id="resultContainer" class="hidden">
+                                <div class="result-summary">
+                                    <h3>✅ Timetable Generated Successfully!</h3>
+                                    <div id="resultStats"></div>
+                                    <div class="mt-lg">
+                                        <a href="../timetable/view.html" class="btn btn-primary w-full">📅 View
+                                            Timetable</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/seed-data.js"></script>
+    <script src="../../js/data-store.js"></script>
+    <script src="../../js/utils.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/dashboard.js"></script>
+    <script src="../../js/timetable-generator.js"></script>
+    <script>
+        // Initialize generation page
+        const GeneratePage = {
+            init() {
+                Utils.requireRole(['admin']);
+                this.setupForm();
+            },
+
+            setupForm() {
+                const form = document.getElementById('generateForm');
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.generate(form);
+                });
+            },
+
+            async generate(form) {
+                const formData = new FormData(form);
+                const options = {
+                    semester: formData.get('semester'),
+                    year: formData.get('year'),
+                    program: formData.get('program')
+                };
+
+                // Show progress
+                form.classList.add('hidden');
+                document.getElementById('progressContainer').classList.remove('hidden');
+
+                // Simulate progress
+                await this.simulateProgress();
+
+                // Generate
+                const timetable = TimetableGenerator.generate(options);
+
+                if (timetable) {
+                    const stats = TimetableGenerator.getStatistics(timetable);
+
+                    // Show results
+                    document.getElementById('progressContainer').classList.add('hidden');
+                    const resultContainer = document.getElementById('resultContainer');
+                    resultContainer.classList.remove('hidden');
+
+                    document.getElementById('resultStats').innerHTML = `
+                        <div class="result-item">
+                            <span class="result-label">Total Classes:</span>
+                            <span class="result-value">${stats.totalClasses}</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Subjects:</span>
+                            <span class="result-value">${stats.uniqueSubjects}</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Rooms Used:</span>
+                            <span class="result-value">${stats.uniqueRooms}</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Conflicts:</span>
+                            <span class="result-value ${stats.conflicts > 0 ? 'text-error' : ''}">${stats.conflicts}</span>
+                        </div>
+                    `;
+
+                    Utils.showNotification('Timetable generated successfully!', 'success');
+                } else {
+                    document.getElementById('progressContainer').classList.add('hidden');
+                    form.classList.remove('hidden');
+                }
+            },
+
+            async simulateProgress() {
+                const fill = document.getElementById('progressFill');
+                const text = document.getElementById('progressText');
+                const steps = [
+                    { width: 20, text: 'Loading data...' },
+                    { width: 40, text: 'Analyzing constraints...' },
+                    { width: 60, text: 'Assigning subjects...' },
+                    { width: 80, text: 'Checking conflicts...' },
+                    { width: 100, text: 'Finalizing timetable...' }
+                ];
+
+                for (const step of steps) {
+                    fill.style.width = step.width + '%';
+                    text.textContent = step.text;
+                    await new Promise(resolve => setTimeout(resolve, 500));
+                }
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            GeneratePage.init();
+        });
+    </script>
+</body>
+
+</html>

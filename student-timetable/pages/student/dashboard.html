@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Timetable System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+    <link rel="stylesheet" href="../../css/toast.css">
+    <link rel="stylesheet" href="../../css/timetable.css">
+</head>
+
+<body>
+    <button id="mobileMenuToggle" class="mobile-menu-toggle">☰</button>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="../../assets/images/ftmk-logo.png" alt="FTMK" class="sidebar-logo-img">
+                </div>
+                <div class="sidebar-user">
+                    <div id="userAvatar" class="user-avatar">S</div>
+                    <div class="user-info">
+                        <div id="userName" class="user-name">Student</div>
+                        <div id="userRole" class="user-role">student</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="dashboard.html" class="nav-item active"><span
+                            class="nav-icon">📊</span><span>Dashboard</span></a>
+                    <a href="../timetable/view.html" class="nav-item"><span class="nav-icon">📅</span><span>My
+                            Timetable</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer"><a href="#" id="logoutBtn" class="nav-item"><span
+                        class="nav-icon">🚪</span><span>Logout</span></a></div>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1 class="page-title">Student Dashboard</h1>
+                <p class="page-subtitle">Welcome back!</p>
+            </div>
+
+            <div class="content-body">
+                <!-- Student Info -->
+                <div class="card">
+                    <div class="card-header">My Profile</div>
+                    <div class="card-body">
+                        <div id="studentInfo"></div>
+                    </div>
+                </div>
+
+                <!-- Weekly Schedule -->
+                <div class="card mt-lg">
+                    <div class="card-header">My Weekly Schedule</div>
+                    <div class="card-body">
+                        <div id="timetableInfo"></div>
+                        <div id="timetableGrid"></div>
+                        <div class="mt-md text-center">
+                            <a href="../timetable/view.html" class="btn btn-primary">📅 View Full Timetable</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/error-handler.js"></script>
+    <script src="../../js/seed-data.js"></script>
+    <script src="../../js/data-store.js"></script>
+    <script src="../../js/storage-manager.js"></script>
+    <script src="../../js/error-handler.js"></script>
+    <script src="../../js/validator.js"></script>
+    <script src="../../js/page-transitions.js"></script>
+    <script src="../../js/utils.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/dashboard.js"></script>
+    <script src="../../js/timetable-generator.js"></script>
+    <script>
+        const StudentDashboard = {
+            init() {
+                const user = Utils.requireRole(['student']);
+                if (!user) return;
+
+                this.loadStudentData(user);
+                TimetableView.init();
+            },
+
+            loadStudentData(user) {
+                const student = DataStore.getStudents().find(s => s.email === user.email);
+
+                if (student) {
+                    document.getElementById('studentInfo').innerHTML = `
+                        <div class="grid grid-2">
+                            <div><strong>Matric No:</strong> ${student.matricNo || 'N/A'}</div>
+                            <div><strong>Program:</strong> ${student.program || 'N/A'}</div>
+                            <div><strong>Year:</strong> ${student.year || 'N/A'}</div>
+                            <div><strong>Email:</strong> ${student.email}</div>
+                        </div>
+                    `;
+                } else {
+                    document.getElementById('studentInfo').innerHTML = '<p>Student profile not found. Please contact admin.</p>';
+                }
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => StudentDashboard.init());
+    </script>
+</body>
+
+</html>
